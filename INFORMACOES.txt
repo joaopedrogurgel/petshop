@@ -6,7 +6,7 @@ https://petshop-ashy-eight.vercel.app
 
 Ambiente(s) de desenvolvimento:
 macOS. O banco de dados foi criado no Supabase e os testes foram feitos
-diretamente no sistema publicado na Vercel.
+no XAMPP e diretamente no sistema publicado na Vercel.
 
 Servidor web:
 Vercel, com o runtime da comunidade vercel-php (versão 0.9.0, PHP 8.5),
@@ -37,3 +37,26 @@ Variáveis de ambiente:
 A senha do banco não fica no código. A conexão (api/conexao.php) lê os
 dados pela função getenv(), a partir destas variáveis cadastradas na Vercel:
 DB_HOST, DB_PORTA, DB_NOME, DB_USUARIO e DB_SENHA.
+
+Observações sobre o projeto:
+- Chaves primárias: o enunciado não define um código para cliente,
+  funcionário e animal, então foram usados os campos que identificam cada
+  um: CPF, matrícula e nome do animal. Por isso não é possível cadastrar
+  dois animais com o mesmo nome. O atendimento usa o campo código.
+- Banco de dados: foi usado o PostgreSQL (Supabase) por ser compatível com
+  a hospedagem na Vercel. O acesso é feito com PDO, prepare e execute, como
+  na Aula 24; só muda o driver informado na conexão (pgsql).
+- Hospedagem: o vercel.json e a leitura dos dados de conexão com getenv()
+  existem por causa da hospedagem exigida no enunciado. Assim a senha do
+  banco não fica no código.
+- Bootstrap: foi usada a versão 5.3.3. Os slides mostram a versão 3; as
+  classes usadas que existem só na versão 5 são form-label, mb-3, mt-4,
+  mt-5, btn-secondary, navbar-dark, nav-link e text-white.
+- Outros recursos que não aparecem nos slides: window.print() no botão
+  Imprimir dos relatórios, font-weight nos rótulos do CSS, o operador !
+  (negação) no cadastro de atendimento e a tag <meta name="viewport">,
+  usada para o Bootstrap funcionar em telas pequenas.
+- Plano gratuito do Supabase: projetos sem uso por cerca de 7 dias podem
+  ser pausados. Se o sistema não conseguir acessar o banco, o projeto deve
+  ser reativado no painel do Supabase (Resume project); os dados são
+  mantidos.
