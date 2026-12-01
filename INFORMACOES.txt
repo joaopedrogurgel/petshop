@@ -6,7 +6,7 @@ https://petshop-ashy-eight.vercel.app
 
 Ambiente(s) de desenvolvimento:
 macOS. O banco de dados foi criado no Supabase e os testes foram feitos
-diretamente no sistema publicado na Vercel.
+no XAMPP e diretamente no sistema publicado na Vercel.
 
 Servidor web:
 Vercel, com o runtime da comunidade vercel-php (versão 0.9.0, PHP 8.5),
